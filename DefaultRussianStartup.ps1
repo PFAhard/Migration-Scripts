@@ -25,12 +25,12 @@ $Tasks = @(
     @{
         Name              = 'NetLog'
         ProcessName       = 'netlog-gui'
-        FilePath          = 'Z:\rust-target\release\netlog-gui.exe'
+        FilePath          = 'H:\rust-target\release\netlog-gui.exe'
         ArgumentList      = @()
-        WorkingDirectory  = 'Z:\code\netlog'   # keep original working dir for config files
+        WorkingDirectory  = 'H:\code\netlog'   # keep original working dir for config files
         Verify            = $true
         VerifyDelaySeconds = 5
-        LogFile           = 'Z:\code\netlog\netlog.log'
+        LogFile           = 'H:\code\netlog\netlog.log'
     },
     # @{
     #     Name              = 'Zapret'
@@ -118,7 +118,7 @@ Wait-ForEthernet
 
 # --- Build NET log first (avoids rustup lock from `cargo run`) ---
 Write-Host 'Building Netlog (cargo build -r)...'
-Push-Location 'Z:\code\netlog'
+Push-Location 'H:\code\netlog'
 cargo build -r
 $buildExitCode = $LASTEXITCODE
 Pop-Location
